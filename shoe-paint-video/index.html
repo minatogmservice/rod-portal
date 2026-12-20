@@ -61,6 +61,7 @@ button.main{background:var(--a);border-color:var(--a);color:#141214}
 {
 const shoe = c => `<svg viewBox="0 0 400 240" aria-hidden="true"><path d="M30 170 C30 120 70 110 110 100 L170 60 C185 50 205 52 215 66 L240 100 C270 110 330 118 360 140 C378 152 380 178 370 186 L40 186 C32 186 30 178 30 170Z" fill="${c}" opacity=".9"/><path d="M28 186 H372 V204 C372 212 366 216 358 216 H44 C34 216 28 210 28 202Z" fill="#f6f3ee"/><path d="M120 110 L200 96 M132 124 L214 110 M144 138 L228 124" stroke="#141214" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="150" r="10" fill="#141214" opacity=".25"/></svg>`;
 const tool = (body) => `<svg viewBox="0 0 400 240" aria-hidden="true">${body}</svg>`;
+const glit = () => { let d=''; const cs=['#ffd23f','#f6f3ee','#ff8ad8','#7fd0ff','#c9a0ff']; for(let i=0;i<46;i++){ const x=(i*83)%360+20, y=(i*47)%170+20, r=2+(i%4)*1.6; d+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${cs[i%5]}" opacity="${.55+(i%3)*.2}"/>`; } return shoe('#5a4a2a').replace('</svg>', d+'<path d="M320 40 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z" fill="#ffd23f"/><path d="M70 30 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="#f6f3ee"/></svg>'); };
 const S = [
  {t:'title'},
  {ch:1,n:'① 下準備', h:'道具：下地処理とマスキング', c:'#3fb7ff', li:['アセトン・コットン・綿棒・ブラシ','スポンジやすり <b>#240</b>／紙やすり <b>#400</b>／やすり棒','ペンサンダー（アルティマ）','リューター（スジボリ堂・回転数を変えられるもの）＋やすりボール <b>#600</b>（中目／ブラウン）・<b>#1000</b>（細目／グレー）','マスキングテープ4種類・スパチュラ・ピンセット・デザインカッター'],
@@ -76,12 +77,16 @@ const S = [
  {ch:6,n:'⑥ エアブラシ塗装', h:'薄く何回も重ねる', c:'#9b7bff', li:['空気圧 <b>1.5〜2hpa</b>（コンプレッサーで調整）','専用の希釈剤で <b>1:1</b> に薄める','空吹きしてからスニーカーへ','左右に動かしながら吹きかける','少し斜めから熱を当てる'], art:shoe('#9b7bff')},
  {ch:7,n:'⑦ 補修', h:'テープをはがして仕上げる', c:'#ffd23f', li:['テープは塗装面に沿ってはがす','綿棒＋アセトンではみ出しを拭く','綿棒は<b>ケチらず</b>常に新しいものに','布部分は細い筆で塗る'], art:shoe('#ffe58a')},
  {ch:8,n:'⑧ コーティング', h:'3種類を重ねて守る', c:'#3fb7ff', li:['1. アクリルフィニッシャー（サテン）：曲げ伸ばしに強い','2. Angelus 4-COAT（フラット）：こすれに強い','3. ムネペイント 最終仕上げ剤：表面をサラサラに','エアブラシの霧にくぐらせ、熱を加える'], art:shoe('#7fd0ff')},
+ {ch:9,n:'オプション ラメ仕様', k:'道具', h:'ラメ用の道具', c:'#ffd23f', li:['ラメ：<b>0.2mm</b>のグリッター（混ざりやすいのはショーアップ製）','練習なら安いフレークでもOK','スプレーガン：口径 <b>1.8〜2.5mm</b>（アネスト岩田か明治）','クリアー：<b>2液</b>の艶あり（最低でもウレヒーロー2液クラス）','削り出し用：紙やすり <b>#400・#800・#1000</b>'], art:glit()},
+ {ch:9,n:'オプション ラメ仕様', k:'手順 1〜5', h:'クリアーにラメを混ぜて吹く', c:'#ffd23f', li:['1. 下塗り（ラメの下のベースカラー）→ 2. プライマー','3. 2液クリアーにラメを混ぜる','　密にしたい：総量の約<b>15%</b>／まばら：約<b>5%</b>','4. 一度に吹かず、全体に何回も重ねる','5. 乾いたらクリアーを<b>1回</b>吹いて定着'], art:glit()},
+ {ch:9,n:'オプション ラメ仕様', k:'手順 6〜7', h:'削って平らに仕上げる', c:'#ffd23f', li:['6. 削り出し：<b>#400 → #800 → #1000</b>','7. 平らになるまでクリアーを吹く','調整の目安：空気は<b>音</b>・塗料は<b>目視</b>・粘度は<b>試し吹き</b>','数値はガンとラメで変わるので試して決める'], art:glit()},
  {t:'end'}
 ];
 const screen = document.getElementById('screen'), prog = document.getElementById('prog'), playB = document.getElementById('play'), chap = document.getElementById('chap');
-const labels = ['下準備','下地処理','マスキング','プライマー','筆塗装','エアブラシ','補修','コーティング'];
+const labels = ['下準備','下地処理','マスキング','プライマー','筆塗装','エアブラシ','補修','コーティング','ラメ仕様（オプション）'];
+const glyph = ['①','②','③','④','⑤','⑥','⑦','⑧','ラメ'];
 screen.innerHTML = S.map((s,i) => {
-  if (s.t==='title') return `<section class="scene title"><div><div class="num">SNEAKER PAINT</div><h1>シューズペイント<br>作業マニュアル</h1><p>全8工程の流れ</p><div class="steps">${labels.map((l,j)=>`<span class="${j===1||j===3?'k':''}">${'①②③④⑤⑥⑦⑧'[j]} ${l}</span>`).join('')}</div></div></section>`;
+  if (s.t==='title') return `<section class="scene title"><div><div class="num">SNEAKER PAINT</div><h1>シューズペイント<br>作業マニュアル</h1><p>全8工程の流れ</p><div class="steps">${labels.slice(0,8).map((l,j)=>`<span class="${j===1||j===3?'k':''}">${glyph[j]} ${l}</span>`).join('')}</div></div></section>`;
   if (s.t==='end') return `<section class="scene title"><div><h1>完成</h1><p>仕上がりを決めるのは<br>② 下地処理 と ④ プライマー処理</p></div></section>`;
   return `<section class="scene" style="--sc:${s.c}"><div><div class="num">${s.n}${s.k?` <span class="tag">${s.k}</span>`:''}</div><h2>${s.h}</h2><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="art">${s.art}</div></section>`;
 }).join('');
@@ -89,7 +94,7 @@ const scenes = [...screen.children];
 const dur = s => s.t ? 4500 : 2200 + s.li.length * 1700;
 const total = S.reduce((a,s)=>a+dur(s),0);
 const starts = S.map((s,i)=>S.slice(0,i).reduce((a,x)=>a+dur(x),0));
-chap.innerHTML = labels.map((l,j)=>`<button data-i="${S.findIndex(x=>x.ch===j+1)}" title="${l}">${'①②③④⑤⑥⑦⑧'[j]}</button>`).join('');
+chap.innerHTML = labels.map((l,j)=>`<button data-i="${S.findIndex(x=>x.ch===j+1)}" title="${l}">${glyph[j]}</button>`).join('');
 let t = 0, playing = false, last = 0, cur = -1;
 function render(){
   let i = starts.findLastIndex(x => x <= t); if (i < 0) i = 0;
