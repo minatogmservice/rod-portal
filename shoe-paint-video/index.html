@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シューズペイント作業マニュアル 動画</title>
+<meta name="claude:search" content="スニーカーのカスタムペイント手順を、8工程のアニメーション動画として自動再生するページ。再生・一時停止・前後の工程へ移動ができ、下地処理とプライマー処理を重要工程として強調する。黒地に塗料色のアクセントを使った、解説動画やチュートリアル風の見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141214;--ink:#f6f3ee;--dim:#b4aca6;--a:#ff5a36;--b:#3fb7ff;--c:#ffd23f;--panel:#201d20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.player{width:100%;max-width:1100px}
+.screen{position:relative;aspect-ratio:16/9;background:#0c0b0c;border-radius:14px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:5% 6%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4%;align-items:center;opacity:0;transition:opacity .6s}
+.scene.on{opacity:1}
+.num{font-size:clamp(14px,2vw,22px);font-weight:800;color:var(--sc,var(--a))}
+h2{margin:.2em 0 .5em;font-size:clamp(22px,4.6vw,52px);line-height:1.1;font-weight:800}
+.tag{display:inline-block;background:var(--sc,var(--a));color:#141214;font-weight:800;border-radius:6px;padding:2px 10px;font-size:clamp(11px,1.4vw,15px)}
+ul{list-style:none;margin:0;padding:0}
+li{font-size:clamp(12px,1.9vw,21px);line-height:1.45;padding:.35em 0 .35em 1.2em;position:relative;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+li::before{content:"";position:absolute;left:0;top:.85em;width:.5em;height:.5em;border-radius:50%;background:var(--sc,var(--a))}
+.on li.in{opacity:1;transform:none}
+li b{color:var(--sc,var(--a))}
+.art{display:flex;align-items:center;justify-content:center;height:100%}
+.art svg{width:100%;max-height:100%}
+.title{grid-template-columns:1fr;text-align:center;justify-items:center}
+.title h1{font-size:clamp(28px,6.5vw,72px);line-height:1.05;margin:.2em 0}
+.title p{color:var(--dim);font-size:clamp(13px,2vw,22px);margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:3%}
+.steps span{font-size:clamp(10px,1.4vw,15px);border:1px solid #4a4448;border-radius:999px;padding:2px 10px}
+.steps span.k{border-color:var(--a);color:var(--a);font-weight:700}
+.bar{height:5px;background:#2c282b;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c),var(--b))}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid #3a3539;border-radius:10px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.main{background:var(--a);border-color:var(--a);color:#141214}
+.chap{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.chap button{min-width:40px;padding:0 8px;font-size:14px}
+.chap button.cur{border-color:var(--c);color:var(--c)}
+.note{color:var(--dim);font-size:13px;margin-top:8px}
+@media(max-width:640px){.scene{grid-template-columns:1fr;padding:4% 5%}.scene .art{display:none}.title .steps{display:none}}
+@media(prefers-reduced-motion:reduce){.scene,li{transition:none}}
+</style>
+</head>
+<body>
+<div class="player">
+  <div class="screen" id="screen"></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="ctl">
+    <button id="prev" aria-label="前の工程">◀</button>
+    <button id="play" class="main">▶ 再生</button>
+    <button id="next" aria-label="次の工程">▶▶</button>
+    <div class="chap" id="chap"></div>
+  </div>
+  <p class="note">各工程の詳しい注意点は作業マニュアル（ドキュメント）を参照。</p>
+</div>
+<script>
+{
+const shoe = c => `<svg viewBox="0 0 400 240" aria-hidden="true"><path d="M30 170 C30 120 70 110 110 100 L170 60 C185 50 205 52 215 66 L240 100 C270 110 330 118 360 140 C378 152 380 178 370 186 L40 186 C32 186 30 178 30 170Z" fill="${c}" opacity=".9"/><path d="M28 186 H372 V204 C372 212 366 216 358 216 H44 C34 216 28 210 28 202Z" fill="#f6f3ee"/><path d="M120 110 L200 96 M132 124 L214 110 M144 138 L228 124" stroke="#141214" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="150" r="10" fill="#141214" opacity=".25"/></svg>`;
+const tool = (body) => `<svg viewBox="0 0 400 240" aria-hidden="true">${body}</svg>`;
+const S = [
+ {t:'title'},
+ {n:'① 下準備', h:'道具をそろえる', c:'#3fb7ff', li:['アセトン・コットン・ハンドブラシ・綿棒','スポンジやすり <b>#240</b>（カーブ・細部）','紙やすり <b>#400</b>／やすり棒／ペンサンダー','リューター＋やすりボール <b>#600・#1000</b>'],
+  art:tool('<rect x="40" y="60" width="60" height="130" rx="10" fill="#3fb7ff"/><rect x="52" y="40" width="36" height="24" rx="4" fill="#f6f3ee"/><rect x="130" y="110" width="110" height="60" rx="10" fill="#ffd23f"/><rect x="270" y="60" width="18" height="140" rx="6" fill="#b4aca6"/><rect x="262" y="40" width="34" height="34" rx="8" fill="#ff5a36"/><circle cx="340" cy="150" r="26" fill="#f6f3ee"/>')},
+ {n:'② 下地処理', k:'いちばん大事', h:'塗料が密着する肌をつくる', c:'#ff5a36', li:['アセトンで<b>塗る所だけ</b>コーティングを拭き取る','指が少し引っかかるまで（マニキュアを落とす感覚）','スポンジやすり <b>#240</b>：消しゴムで消すくらいの力','<b>#400</b> → リューター <b>#600 → #1000</b>','ブラシで粉を取り、アセトンで全体を拭く'], art:shoe('#ff5a36')},
+ {n:'② 下地処理', k:'注意点', h:'削りすぎない', c:'#ff5a36', li:['ステッチ（縫い目）はスポンジやすりで削らない','曲がりが強い所は革がはがれやすい','塗装しない所は削らない','リューターは<b>止めずに</b>ゆっくり動かし続ける'], art:shoe('#ff8a6e')},
+ {n:'③ マスキング', h:'低い所から高い所へ貼る', c:'#ffd23f', li:['ソールの境目：ラインテープ（ニチバン／幅<b>5mm</b>）','全体：太いテープ／布部分：カモ井「雷神」','境界はスパチュラで革のすき間に入れ込む','カッターは<b>内側から外側へ</b>','布部分は革側に<b>0.5〜1mm</b>かぶせて保険'], art:shoe('#ffd23f')},
+ {n:'④ プライマー処理', k:'重要', h:'強度を出す下塗り', c:'#ff5a36', li:['ベタベタに塗らず、<b>薄塗りで均等に</b>','ファンデーションのように伸ばす','1回目 → <b>2〜3時間</b>放置 → 2回目 → <b>2〜3時間</b>放置','この後 <b>8時間以内</b>に塗装を始める'],
+  art:tool('<circle cx="200" cy="120" r="92" fill="none" stroke="#2c282b" stroke-width="18"/><path d="M200 28 A92 92 0 1 1 108 120" fill="none" stroke="#ff5a36" stroke-width="18" stroke-linecap="round"/><text x="200" y="118" text-anchor="middle" fill="#f6f3ee" font-size="44" font-weight="800">8h</text><text x="200" y="152" text-anchor="middle" fill="#b4aca6" font-size="18">以内に塗装</text>')},
+ {n:'⑤ 筆塗装', h:'塗る → 熱を当てる、を繰り返す', c:'#3fb7ff', li:['アンジェラスペイントを<b>原液</b>で、小分けにして使う','広い面は平筆で、止めずに塗り続ける','ヒートガンを少し斜めから当てる（ツヤと強度）','断面・塗りムラは希釈剤 <b>1:1</b> で'], art:shoe('#3fb7ff')},
+ {n:'⑥ エアブラシ塗装', h:'薄く何回も重ねる', c:'#9b7bff', li:['専用の希釈剤で <b>1:1</b> に薄める','空吹きしてからスニーカーへ','左右に動かしながら吹きかける','少し斜めから熱を当てる'], art:shoe('#9b7bff')},
+ {n:'⑦ 補修', h:'テープをはがして仕上げる', c:'#ffd23f', li:['テープは塗装面に沿ってはがす','綿棒＋アセトンではみ出しを拭く','綿棒は<b>ケチらず</b>常に新しいものに','布部分は細い筆で塗る'], art:shoe('#ffe58a')},
+ {n:'⑧ コーティング', h:'3種類を重ねて守る', c:'#3fb7ff', li:['1. アクリルフィニッシャー（曲げ伸ばしに強い）','2. アンジェラス フォーコート（こすれに強い）','3. 仕上げコーティング剤（質感・ツヤ感）','エアブラシの霧にくぐらせ、熱を加える'], art:shoe('#7fd0ff')},
+ {t:'end'}
+];
+const screen = document.getElementById('screen'), prog = document.getElementById('prog'), playB = document.getElementById('play'), chap = document.getElementById('chap');
+const labels = ['下準備','下地処理','マスキング','プライマー','筆塗装','エアブラシ','補修','コーティング'];
+screen.innerHTML = S.map((s,i) => {
+  if (s.t==='title') return `<section class="scene title"><div><div class="num">SNEAKER PAINT</div><h1>シューズペイント<br>作業マニュアル</h1><p>全8工程の流れ</p><div class="steps">${labels.map((l,j)=>`<span class="${j===1||j===3?'k':''}">${'①②③④⑤⑥⑦⑧'[j]} ${l}</span>`).join('')}</div></div></section>`;
+  if (s.t==='end') return `<section class="scene title"><div><h1>完成</h1><p>仕上がりを決めるのは<br>② 下地処理 と ④ プライマー処理</p></div></section>`;
+  return `<section class="scene" style="--sc:${s.c}"><div><div class="num">${s.n}${s.k?` <span class="tag">${s.k}</span>`:''}</div><h2>${s.h}</h2><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="art">${s.art}</div></section>`;
+}).join('');
+const scenes = [...screen.children];
+const dur = s => s.t ? 4500 : 2200 + s.li.length * 1700;
+const total = S.reduce((a,s)=>a+dur(s),0);
+const starts = S.map((s,i)=>S.slice(0,i).reduce((a,x)=>a+dur(x),0));
+chap.innerHTML = labels.map((l,j)=>`<button data-i="${j+1}" title="${l}">${'①②③④⑤⑥⑦⑧'[j]}</button>`).join('');
+let t = 0, playing = false, last = 0, cur = -1;
+function render(){
+  let i = starts.findLastIndex(x => x <= t); if (i < 0) i = 0;
+  if (i !== cur){ scenes.forEach((el,k)=>el.classList.toggle('on',k===i)); cur = i; chap.querySelectorAll('button').forEach(b=>b.classList.toggle('cur', +b.dataset.i===i)); }
+  const local = t - starts[i];
+  scenes[i].querySelectorAll('li').forEach((li,k)=>li.classList.toggle('in', local > 700 + k*1700));
+  prog.style.width = (t/total*100)+'%';
+}
+function loop(now){
+  if (!playing) return;
+  t += now - last; last = now;
+  if (t >= total){ t = total - 1; setPlay(false); }
+  render(); requestAnimationFrame(loop);
+}
+function setPlay(p){
+  playing = p; playB.textContent = p ? '❚❚ 一時停止' : (t >= total-1 ? '↻ もう一度' : '▶ 再生');
+  if (p){ if (t >= total-1) t = 0; last = performance.now(); requestAnimationFrame(loop); }
+}
+function go(i){ i = Math.max(0, Math.min(S.length-1, i)); t = starts[i]; render(); if (!playing) setPlay(true); }
+playB.onclick = () => setPlay(!playing);
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+chap.onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+addEventListener('keydown', e => { if (e.key===' '){e.preventDefault();setPlay(!playing);} if(e.key==='ArrowRight')go(cur+1); if(e.key==='ArrowLeft')go(cur-1); });
+render();
+}
+</script>
+</body>
+</html>
