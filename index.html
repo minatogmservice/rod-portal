@@ -253,12 +253,6 @@
       color:"#3B2A20", icon:"box"
     },
     {
-      name: "お客様マスタ（お試し）",
-      desc: "お客様と契約を探す・登録する・解約やナンバー交換をする（会社のアカウント、または利用者コードで開けます）",
-      url:  "https://script.google.com/macros/s/AKfycbyJZZlh3XVgD3rLp-u7-99vn1ZmdF7JMLb6-ZyXjX-UWOjY3ZLPCu5SeWaufqYwo44LhA/exec",
-      color:"#5B3A29", icon:"users"
-    },
-    {
       name: "レンタル開始・返却",
       desc: "返却・開始・在庫・代車・保険加入のカレンダー（会社のアカウント、または利用者コードで開けます）",
       url:  "https://script.google.com/macros/s/AKfycbyrT3DLg7IobV5U_rFjd5XfcYGqg7mLNTYx3OiNpBpz-h5jZ24LMbHwKbcwGxJtUNFz/exec",
@@ -299,12 +293,6 @@
       desc: "部品マスタをすばやく検索（中身は「マスタ検索」と同じ画面です／会社のアカウント、または利用者コードで開けます）",
       url: "https://script.google.com/macros/s/AKfycbyBB397j8UM6NDbtELqAmKv0vLJzl5-hjAtiZCmpQjlMbj7tEosMqvx0iuWybmkYXEuvw/exec",
       color:"#24384A", icon:"search"
-    },
-    {
-      name: "整備記録（前の画面）",
-      desc: "新しい整備記録に切り替える前の画面。困ったときはこちらでも記録できます（保存先は同じです）",
-      url:  "https://script.google.com/macros/s/AKfycbzobUtZ3nPrUSRq3ix-c3MaGl9BrW4j69l45DJn2WnvMM3m1l9UY09CQLUKxPnFvP33_g/exec?app=old",
-      color:"#8A817A", icon:"wrench"
     },
     {
       name: "利用者管理",
@@ -401,7 +389,7 @@
   const CAT_ORDER = ["車両・お客様", "部品", "お金", "事故", "管理"];
   const CATS = {
     "マスタ検索": "車両・お客様", "整備記録": "車両・お客様", "レンタル開始・返却": "車両・お客様", "出張整備ボード": "車両・お客様",
-    "お客様マスタ（お試し）": "車両・お客様", "整備記録（前の画面）": "車両・お客様", "レンタル管理": "車両・お客様",
+    "レンタル管理": "車両・お客様",
     "ROD見積・請求システム": "お金", "領収書依頼ボード": "お金", "金額変更ボード": "お金",
     "部品発注": "部品", "部品マスタ": "部品",
     "事故管理": "事故",
